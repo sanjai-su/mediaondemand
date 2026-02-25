@@ -1,0 +1,14 @@
+log:
+  level: info
+
+runner:
+  file: .runner
+  capacity: 1
+  timeout: 3h
+  labels:
+    - "ubuntu-latest:docker://node:20"
+
+container:
+  network: "mediaondemand_default"
+  privileged: false
+  workdir_parent: /workspace

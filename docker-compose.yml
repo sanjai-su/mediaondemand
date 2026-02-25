@@ -257,6 +257,24 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  # ══════════════════════════════════════════════════════
+  # 13. CI/CD — Gitea Runner
+  # ══════════════════════════════════════════════════════
+  gitea-runner:
+    image: gitea/act_runner:latest
+    environment:
+      GITEA_INSTANCE_URL: "http://gitea:3000"
+      GITEA_RUNNER_REGISTRATION_TOKEN: "UcWYU7xZ0ghwthB4WaM1yOTsT1Au30mrJGCEk8uY"
+      GITEA_RUNNER_NAME: "mediaondemand-runner"
+      CONFIG_FILE: "/config.yaml"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - gitea_runner_data:/data
+      - ./config/gitea-runner/config.yaml:/config.yaml:ro
+    depends_on:
+      - gitea
+    restart: unless-stopped
+
 # ══════════════════════════════════════════════════════
 # VOLUMES PERSISTANTS
 # ══════════════════════════════════════════════════════
@@ -270,3 +288,4 @@ volumes:
   prom_data:
   grafana_data:
   gitea_data:
+  gitea_runner_data:
