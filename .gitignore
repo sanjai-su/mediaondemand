@@ -1,0 +1,9 @@
+# Volumes Docker (données locales)
+data/
+*.mp4
+*.epub
+*.pdf
+
+# OS
+.DS_Store
+Thumbs.db
