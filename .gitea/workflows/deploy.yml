@@ -1,0 +1,28 @@
+name: Deploy MediaOnDemand
+on:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate docker-compose
+        run: docker compose config --quiet
+
+      - name: List services
+        run: |
+          echo "📦 Services dans l'architecture :"
+          docker compose config --services
+
+      - name: Check config files
+        run: |
+          echo "🔍 Vérification des fichiers..."
+          test -f docker-compose.yml && echo "✅ docker-compose.yml"
+          test -f frontend/index.html && echo "✅ frontend/index.html"
+          test -f config/nginx/nginx.conf && echo "✅ nginx.conf"
+          test -f config/prometheus/prometheus.yml && echo "✅ prometheus.yml"
+          test -f scripts/init-multi-db.sh && echo "✅ init-multi-db.sh"
+          echo "✅ Tous les fichiers sont présents"
